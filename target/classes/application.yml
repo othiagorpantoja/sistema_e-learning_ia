@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: sistema-elearning-ia
+  
+  datasource:
+    url: jdbc:h2:mem:elearning
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+  
+  security:
+    user:
+      name: admin
+      password: admin123
+
+# Configurações do JWT
+jwt:
+  secret: mySecretKey123456789012345678901234567890
+  expiration: 86400000 # 24 horas
+
+# Configurações do OpenAPI/Swagger
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+# Configurações de logging
+logging:
+  level:
+    com.elearning: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+# Configurações do servidor
+server:
+  port: 8080
+  servlet:
+    context-path: /api
